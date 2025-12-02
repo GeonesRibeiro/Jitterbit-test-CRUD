@@ -1,51 +1,59 @@
 # Jitterbit-API-CRUD
 
-API REST simples para gerenciamento de pedidos (orders) usando Node.js, Express e MongoDB.
+Projeto de teste: API REST CRUD para gerenciamento de pedidos (orders) usando Node.js, Express e MongoDB.
 
-Funcionalidades:
+Descrição
+
+Esta API fornece operações básicas de criação, leitura, atualização e exclusão (CRUD) de pedidos. Não inclui interface web; a interação é feita via chamadas HTTP.
+
+Endpoints
+
 - Criar pedido: `POST /order`
-- Buscar pedido: `GET /order/:orderId`
+- Buscar pedido por ID: `GET /order/:orderId`
 - Listar pedidos: `GET /order/list`
 - Atualizar pedido: `PUT /order/:orderId`
 - Deletar pedido: `DELETE /order/:orderId`
 
-Como rodar localmente:
+Modelo de dados (resumido)
+
+- `orderId` (string) — identificador único do pedido
+- `value` (number) — valor total do pedido
+- `creationDate` (date) — data de criação
+- `items` (array) — lista de itens com `productId`, `quantity`, `price`
+
+Configuração e conexão com o banco
+
+- A aplicação usa Mongoose para conectar ao MongoDB.
+- Variável de ambiente: `MONGODB_URI`. Se não definida, o padrão é:
+
+```
+mongodb://127.0.0.1:27017/ordersdb
+```
+
+Como executar
 
 1. Instalar dependências
 
-```powershell
+```
 npm install
 ```
 
-2. Configurar o MongoDB (via `MONGODB_URI` em `.env`) ou usar o padrão `mongodb://127.0.0.1:27017/ordersdb`.
+2. Configurar `MONGODB_URI` (opcional)
+
+Crie um arquivo `.env` na raiz com a variável `MONGODB_URI` ou deixe o padrão.
 
 3. Iniciar o servidor
 
-```powershell
+```
 npm start
 ```
 
-Testes rápidos (PowerShell):
+O servidor inicia por padrão na porta `3000` (pode ser alterada com a variável `PORT`).
 
-- Listar pedidos:
-```powershell
-Invoke-RestMethod -Uri 'http://localhost:3000/order/list' -Method GET
-```
+Chamada dos métodos - Thunder Client
 
-- Criar pedido (exemplo):
-```powershell
-$body = @{
-  numeroPedido = 'v1001'
-  valorTotal = 100
-  dataCriacao = (Get-Date).ToString('o')
-  items = @(@{ idItem = '1'; quantidadeItem = 1; valorItem = 100 })
-} | ConvertTo-Json -Depth 10
 
-Invoke-RestMethod -Uri 'http://localhost:3000/order' -Method POST -Body $body -ContentType 'application/json'
-```
 
-Observações:
-- A rota `/order/list` foi reorganizada para evitar conflito com `/order/:orderId`.
-- Removi a interface web estática; a API agora é consumida apenas por chamadas HTTP.
 
-Licença: sem licença especificada.
+
+Sem licença especificada.
